@@ -1,0 +1,127 @@
+{
+  "about": {
+    "name": "Kunwar Vikram Singh",
+    "title": "DevOps Engineer",
+    "description": "Passionate developer with expertise in modern web technologies and 3D graphics. I love creating immersive digital experiences that combine functionality with stunning visual design.",
+    "email": "knwrvikram@gmail.com",
+    "phone": "+91 7985631241",
+    "location": "Noida , UP 201301"
+  },
+  "experience": [
+    {
+      "position": "Senior Full Stack Developer",
+      "company": "Tech Innovations Ltd.",
+      "duration": "Jan 2023 - Present",
+      "description": "Leading development of modern web applications using React, Node.js, and cloud technologies. Mentoring junior developers and implementing best practices for scalable software architecture."
+    },
+    {
+      "position": "Frontend Developer",
+      "company": "Digital Solutions Inc.",
+      "duration": "Jun 2021 - Dec 2022",
+      "description": "Developed responsive web applications using React and TypeScript. Collaborated with UX/UI designers to create intuitive user interfaces and improved application performance by 40%."
+    },
+    {
+      "position": "Junior Web Developer",
+      "company": "StartUp Hub",
+      "duration": "Aug 2020 - May 2021",
+      "description": "Built and maintained websites using HTML, CSS, JavaScript, and PHP. Gained experience in database design and server-side development while working on various client projects."
+    }
+  ],
+  "skills": [
+    {
+      "name": "Frontend Development",
+      "description": "React, Vue.js, Angular, HTML5, CSS3, JavaScript ES6+",
+      "level": 90,
+      "icon": "code"
+    },
+    {
+      "name": "Backend Development",
+      "description": "Node.js, Python, Django, Flask, Express.js",
+      "level": 85,
+      "icon": "server"
+    },
+    {
+      "name": "Database Management",
+      "description": "MongoDB, PostgreSQL, MySQL, Redis",
+      "level": 80,
+      "icon": "database"
+    },
+    {
+      "name": "3D Graphics & WebGL",
+      "description": "Three.js, WebGL, Blender, 3D Animation",
+      "level": 75,
+      "icon": "cube"
+    },
+    {
+      "name": "Cloud & DevOps",
+      "description": "AWS, Docker, Kubernetes, CI/CD",
+      "level": 70,
+      "icon": "cloud"
+    },
+    {
+      "name": "Mobile Development",
+      "description": "React Native, Flutter, Progressive Web Apps",
+      "level": 65,
+      "icon": "mobile-alt"
+    }
+  ],
+  "projects": [
+    {
+      "name": "3D Portfolio Website",
+      "description": "An immersive 3D portfolio website built with Three.js and React. Features interactive 3D elements, smooth animations, and a modern responsive design.",
+      "technologies": [
+        "React",
+        "Three.js",
+        "WebGL",
+        "CSS3",
+        "JavaScript"
+      ],
+      "liveUrl": "https://vikram-portfolio.com",
+      "githubUrl": "https://github.com/vikram/3d-portfolio",
+      "color": "#667eea"
+    },
+    {
+      "name": "E-Commerce Platform",
+      "description": "A full-stack e-commerce solution with advanced features like real-time inventory, payment processing, and admin dashboard.",
+      "technologies": [
+        "Node.js",
+        "React",
+        "MongoDB",
+        "Stripe API",
+        "Socket.io"
+      ],
+      "liveUrl": "https://ecommerce-demo.com",
+      "githubUrl": "https://github.com/vikram/ecommerce-platform",
+      "color": "#fd79a8"
+    },
+    {
+      "name": "Real-time Chat Application",
+      "description": "A modern chat application with real-time messaging, file sharing, and video calling capabilities.",
+      "technologies": [
+        "Socket.io",
+        "React",
+        "Node.js",
+        "WebRTC",
+        "MongoDB"
+      ],
+      "liveUrl": "https://chat-app-demo.com",
+      "githubUrl": "https://github.com/vikram/realtime-chat",
+      "color": "#00cec9"
+    },
+    {
+      "name": "AI-Powered Task Manager",
+      "description": "An intelligent task management system that uses machine learning to predict task completion times and optimize workflows.",
+      "technologies": [
+        "Python",
+        "TensorFlow",
+        "React",
+        "PostgreSQL",
+        "FastAPI"
+      ],
+      "liveUrl": "https://ai-taskmanager.com",
+      "githubUrl": "https://github.com/vikram/ai-task-manager",
+      "color": "#e17055"
+    }
+  ],
+  "resume_file": "20250901_105122_Kunwar_Vikram_singh_6.docx"
+}

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikram Singh - 3D Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="cube">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+            <p>Loading Portfolio...</p>
+        </div>
+    </div>
+
+    <!-- 3D Canvas Container -->
+    <canvas id="three-canvas"></canvas>
+    
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <!-- Matrix Background Effect -->
+    <div class="matrix-bg"></div>
+    
+    <!-- Scanline Effect -->
+    <div class="scanline"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h2>Vikram Singh</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li id="admin-nav-item" style="display: none;">
+                <a href="#" class="nav-link" onclick="toggleAdminPanel()">
+                    <i class="fas fa-cog"></i> Admin
+                </a>
+            </li>
+            <li id="login-nav-item">
+                <a href="/admin-login" class="nav-link">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="line">Hi, I'm</span>
+                    <span class="line name-highlight neon-glow" data-text="Vikram Singh">Vikram Singh</span>
+                    <span class="line">DevOps Engineer</span>
+                </h1>
+                <p class="hero-description">
+                    Creating immersive digital experiences with cutting-edge technology
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary holographic-border floating" onclick="scrollToSection('projects')">View My Work</button>
+                    <button class="btn btn-secondary neon-border admin-only" onclick="openResumeModal()" style="display: none;">
+                        <i class="fas fa-upload"></i> Upload Resume
+                    </button>
+                    <button class="btn btn-secondary" id="contact-btn" onclick="scrollToSection('contact')">
+                        <i class="fas fa-envelope"></i> Contact Me
+                    </button>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <p>Scroll to explore</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">About Me</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p id="about-description">
+                            Passionate developer with expertise in modern web technologies and 3D graphics.
+                        </p>
+                        <div class="about-details">
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <span id="about-email">your.email@example.com</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <span id="about-phone">+1234567890</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="about-location">Your City, Country</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary admin-only" onclick="openEditModal('about')" style="display: none;">
+                            <i class="fas fa-edit"></i> Edit About
+                        </button>
+                    </div>
+                    <div class="about-visual">
+                        <div class="profile-card card-3d rotating-border">
+                            <div class="card-content">
+                                <h3 id="about-name" class="neon-glow">Kunwar Vikram Singh</h3>
+                                <p id="about-title">DevOps Engineer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section experience-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Experience</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="experience-content">
+                    <div class="timeline" id="experience-timeline">
+                        <!-- Experience items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section skills-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Skills</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="skills-content">
+                    <div class="skills-grid" id="skills-grid">
+                        <!-- Skills will be populated by JavaScript -->
+                    </div>
+                    <button class="btn btn-primary admin-only" onclick="openEditModal('skills')" style="display: none;">
+                        <i class="fas fa-plus"></i> Add Skills
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Projects</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="projects-content">
+                    <div class="projects-grid" id="projects-grid">
+                        <!-- Projects will be populated by JavaScript -->
+                    </div>
+                    <button class="btn btn-primary admin-only" onclick="openEditModal('projects')" style="display: none;">
+                        <i class="fas fa-plus"></i> Add Project
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Let's create something amazing together</h3>
+                        <p>I'm always interested in new opportunities and exciting projects.</p>
+                        <div class="contact-links">
+                            <a href="mailto:your.email@example.com" class="contact-link">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email Me</span>
+                            </a>
+                            <a href="#" class="contact-link">
+                                <i class="fab fa-linkedin"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="#" class="contact-link">
+                                <i class="fab fa-github"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Resume Upload Modal -->
+    <div id="resume-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Resume</h3>
+                <span class="close" onclick="closeModal('resume-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="resume-form" enctype="multipart/form-data">
+                    <div class="file-upload-area" id="file-upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop your resume here or click to browse</p>
+                        <input type="file" id="resume-file" name="resume" accept=".pdf,.doc,.docx" hidden>
+                        <button type="button" class="btn btn-secondary" onclick="document.getElementById('resume-file').click()">
+                            Choose File
+                        </button>
+                    </div>
+                    <div id="file-info" class="file-info hidden">
+                        <i class="fas fa-file"></i>
+                        <span id="file-name"></span>
+                        <button type="button" class="btn-remove" onclick="removeFile()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <button type="submit" class="btn btn-primary" disabled id="upload-btn">
+                        <i class="fas fa-upload"></i> Upload Resume
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="edit-modal-title">Edit Content</h3>
+                <span class="close" onclick="closeModal('edit-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="edit-form-container">
+                    <!-- Edit forms will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-panel" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Admin Panel</h3>
+                <span class="close" onclick="closeModal('admin-panel')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="admin-controls">
+                    <h4>Welcome, Admin!</h4>
+                    <p>You have full access to manage the portfolio content.</p>
+                    
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" onclick="openResumeModal()">
+                            <i class="fas fa-upload"></i> Upload Resume
+                        </button>
+                        <button class="btn btn-secondary" onclick="openEditModal('about')">
+                            <i class="fas fa-user"></i> Edit About
+                        </button>
+                        <button class="btn btn-secondary" onclick="openEditModal('skills')">
+                            <i class="fas fa-cogs"></i> Manage Skills
+                        </button>
+                        <button class="btn btn-secondary" onclick="openEditModal('projects')">
+                            <i class="fas fa-project-diagram"></i> Manage Projects
+                        </button>
+                        <button class="btn btn-secondary" onclick="logoutAdmin()" style="background: #e17055; border-color: #e17055;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="{{ url_for('static', filename='js/cursor-effects.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/three-scene.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/portfolio.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/interactive-effects.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    <script>
+        // Check authentication status on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/check-auth');
+                const result = await response.json();
+                
+                if (result.is_admin) {
+                    showAdminControls();
+                } else {
+                    hideAdminControls();
+                }
+            } catch (error) {
+                hideAdminControls();
+            }
+        });
+
+        function showAdminControls() {
+            // Show admin elements
+            document.querySelectorAll('.admin-only').forEach(el => {
+                el.style.display = 'inline-flex';
+            });
+            
+            // Show admin nav item
+            document.getElementById('admin-nav-item').style.display = 'block';
+            document.getElementById('login-nav-item').style.display = 'none';
+        }
+
+        function hideAdminControls() {
+            // Hide admin elements
+            document.querySelectorAll('.admin-only').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // Hide admin nav item
+            document.getElementById('admin-nav-item').style.display = 'none';
+            document.getElementById('login-nav-item').style.display = 'block';
+        }
+
+        function toggleAdminPanel() {
+            const modal = document.getElementById('admin-panel');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        async function logoutAdmin() {
+            try {
+                const response = await fetch('/api/logout', {
+                    method: 'POST'
+                });
+                
+                if (response.ok) {
+                    hideAdminControls();
+                    closeModal('admin-panel');
+                    
+                    // Show notification
+                    portfolioManager.showNotification('Logged out successfully', 'success');
+                    
+                    // Reload page after a short delay
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1500);
+                }
+            } catch (error) {
+                portfolioManager.showNotification('Logout failed', 'error');
+            }
+        }
+
+        // Add CSS for admin controls
+        const adminStyles = document.createElement('style');
+        adminStyles.textContent = `
+            .admin-controls {
+                text-align: center;
+                padding: 1rem;
+            }
+            
+            .admin-controls h4 {
+                margin-bottom: 0.5rem;
+                color: var(--primary-color);
+            }
+            
+            .admin-controls p {
+                margin-bottom: 2rem;
+                color: var(--text-secondary);
+            }
+            
+            .admin-actions {
+                display: grid;
+                gap: 1rem;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .admin-actions .btn {
+                justify-content: center;
+            }
+        `;
+        document.head.appendChild(adminStyles);
+    </script>
+</body>
+</html>
